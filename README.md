@@ -80,10 +80,12 @@ build pipeline step.
 | [findsolutions](#findsolutions) | Find solution files (sln and slnx) in a folder tree and optionally list projects with reference analysis. |
 | [formatjson](#formatjson) | Formats JSON files |
 | [formatxml](#formatxml) | Formats XML files |
+| [generatepipelines](#generatepipelines) | Generate Azure DevOps build YAML for the solutions in a folder tree. Writes build.yml plus a templates/build-solution.yml jobs template. 'single' mode builds one solution -- by default the Everything.slnx that mergesolutions writes -- and 'jobs' mode writes one job per discovered solution. Solutions holding a Web Site project cannot be built this way and are skipped. |
 | [getconnectionstring](#getconnectionstring) | Get database connection string in appsettings.json. |
 | [classesfromjson](#classesfromjson) | Create C# classes from JSON with serialization attributes for System.Text.Json. |
 | [listpackages-oldstyle](#listpackages-oldstyle) | Lists packages referenced in legacy style packages.config files. |
 | [listsolutionprojects](#listsolutionprojects) | Gets list of projects in a solution. |
+| [mergesolutions](#mergesolutions) | Find every solution in a folder tree and write one .slnx that references every project, so that MSBuild builds one project graph instead of running N solutions one after another. Each solution's projects go into a solution folder named after its component. Web Site projects are left out: the .slnx format cannot reference one. |
 | [printfile](#printfile) | Reads a text file and prints it to the console character by character. This is helpful for diagnosing encoding issues and weird text issues. |
 | [replacetoken](#replacetoken) | Replace token in file. |
 | [runsql](#runsql) | Execute SQL command or SQL script file against a database. |
@@ -95,6 +97,7 @@ build pipeline step.
 | [setprojectversion](#setprojectversion) | Set the assembly and nuget package version property value on a project. |
 | [sortpropertygroup](#sortpropertygroup) | Sorts the elements in a property group for a csproj file. |
 | [sortreferences](#sortreferences) | Sorts the references in an item group for a csproj file. |
+| [survey](#survey) | Scan a folder tree for the things that hurt during or after a migration out of TFVC: Web Site projects, non-SDK projects, checked-in packages and build output, source control bindings, unbuildable project types, keys and secrets, long paths, case collisions, large files and copied projects. Read-only. |
 | [base64](#base64) | Encodes a string value as a base 64 string. |
 | [touch](#touch) | Modifies a file's date to current date time or creates a new empty file if it doesn't exist. |
 | [updatebicepversions](#updatebicepversions) | Reads bicep file or files and updates the api versions to latest. |
@@ -206,6 +209,18 @@ build pipeline step.
 | filename | Optional | String | Path to file or wildcard to files |
 | recursive | Optional | Boolean | Apply to matching files recursively |
 | write | Optional | Boolean | Write changes back to the file |
+## <a name="generatepipelines"></a> generatepipelines
+**Generate Azure DevOps build YAML for the solutions in a folder tree. Writes build.yml plus a templates/build-solution.yml jobs template. 'single' mode builds one solution -- by default the Everything.slnx that mergesolutions writes -- and 'jobs' mode writes one job per discovered solution. Solutions holding a Web Site project cannot be built this way and are skipped.**
+### Arguments
+| Argument | Is Optional | Data Type | Description |
+| --- | --- | --- | --- |
+| rootdir | Optional | String | Repository root. Defaults to the current directory. |
+| mode | Optional | String | 'single' for one job that builds one solution, 'jobs' for one job per discovered solution. Defaults to 'single'. |
+| solution | Optional | String | Solution to build in 'single' mode. Defaults to Everything.slnx at the root, which is what mergesolutions writes. |
+| output | Optional | String | Folder to write the YAML to. Defaults to '.pipelines' under the root. |
+| vmimage | Optional | String | Hosted agent image. Defaults to 'windows-latest'. |
+| configuration | Optional | String | Build configuration. Defaults to 'Release'. |
+| preview | Optional | Boolean | Print each file's path and content without writing anything. |
 ## <a name="getconnectionstring"></a> getconnectionstring
 **Get database connection string in appsettings.json.**
 ### Arguments
@@ -234,6 +249,15 @@ build pipeline step.
 | --- | --- | --- | --- |
 | solutionpath | Optional | String | Solution to examine. If this value is not supplied, the tool searches for a sln file automatically. |
 | pathonly | Optional | Boolean | Only show the project paths. Don't show the framework versions. |
+## <a name="mergesolutions"></a> mergesolutions
+**Find every solution in a folder tree and write one .slnx that references every project, so that MSBuild builds one project graph instead of running N solutions one after another. Each solution's projects go into a solution folder named after its component. Web Site projects are left out: the .slnx format cannot reference one.**
+### Arguments
+| Argument | Is Optional | Data Type | Description |
+| --- | --- | --- | --- |
+| rootdir | Optional | String | Folder to search. The merged solution is written here. Defaults to the current directory. |
+| name | Optional | String | Name of the merged solution, without the extension. Defaults to 'Everything'. |
+| filters | Optional | Boolean | Also write one .slnf solution filter per component next to the merged solution. A .slnf that points at a .slnx needs .NET SDK 9.0.200 or later: 'dotnet build' on the .NET 8 SDK rejects the .slnx with MSB5010. Check that your version of Visual Studio opens one before relying on them there. |
+| preview | Optional | Boolean | Print what would be written without writing anything. |
 ## <a name="printfile"></a> printfile
 **Reads a text file and prints it to the console character by character. This is helpful for diagnosing encoding issues and weird text issues.**
 ### Arguments
@@ -325,6 +349,13 @@ build pipeline step.
 | Argument | Is Optional | Data Type | Description |
 | --- | --- | --- | --- |
 | project | Optional | String | Project file to edit. If this value is not supplied, the tool looks for a csproj file in the current directory. |
+## <a name="survey"></a> survey
+**Scan a folder tree for the things that hurt during or after a migration out of TFVC: Web Site projects, non-SDK projects, checked-in packages and build output, source control bindings, unbuildable project types, keys and secrets, long paths, case collisions, large files and copied projects. Read-only.**
+### Arguments
+| Argument | Is Optional | Data Type | Description |
+| --- | --- | --- | --- |
+| rootdir | Optional | String | Folder to scan. Defaults to the current directory. |
+| output | Optional | String | Path to write a CSV of every hit to. One row per hit: Kind, Path, Detail. |
 ## <a name="base64"></a> base64
 **Encodes a string value as a base 64 string.**
 ### Arguments

@@ -1,0 +1,21 @@
+<Solution>
+  <Folder Name="/ClaimBroker/">
+    <Project Path="Apps/ClaimBroker/src/ClaimBroker.Web.csproj" />
+    <Project Path="Website/HomeGoQuote/lib/Shared.csproj" />
+  </Folder>
+  <Folder Name="/ClaimBroker-Broker/">
+    <Project Path="Broker/ClaimBroker/src/Broker.Core.csproj" />
+  </Folder>
+  <Folder Name="/HomeGoQuote/">
+    <Project Path="Website/HomeGoQuote/lib/HomeGoQuote.Core.csproj" />
+  </Folder>
+  <Folder Name="/Portal/">
+    <Project Path="Legacy/Portal/src/Portal.Lib.csproj" />
+  </Folder>
+  <Folder Name="/Root/">
+    <Project Path="Root/RootApp.csproj" />
+  </Folder>
+  <Folder Name="/Warehouse/">
+    <Project Path="Data/Warehouse/src/Warehouse.sqlproj" />
+  </Folder>
+</Solution>

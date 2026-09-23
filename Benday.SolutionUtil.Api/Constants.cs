@@ -98,6 +98,17 @@ public static class Constants
     public const string ArgumentNameSqlFile = "sqlfile";
     public const string ArgumentNameDisplayResults = "display";
 
+    public const string CommandArgumentNameSurvey = "survey";
+    public const string CommandArgumentNameMergeSolutions = "mergesolutions";
+    public const string CommandArgumentNameGeneratePipelines = "generatepipelines";
+    public const string ArgumentNameOutput = "output";
+    public const string ArgumentNameName = "name";
+    public const string ArgumentNameFilters = "filters";
+    public const string ArgumentNameMode = "mode";
+    public const string ArgumentNameSolution = "solution";
+    public const string ArgumentNameVmImage = "vmimage";
+    public const string ArgumentNameConfiguration = "configuration";
+
     public const string CommandArgumentNameEnableCodeAnalysis = "enablecodeanalysis";
     public const string ArgumentNameAnalysisLevel = "analysis-level";
     public const string ArgumentNameAnalyzerVersion = "analyzer-version";
