@@ -101,7 +101,7 @@ build pipeline step.
 | base64 | Encodes a string value as a base 64 string. |
 | touch | Modifies a file's date to current date time or creates a new empty file if it doesn't exist. |
 | updatebicepversions | Reads bicep file or files and updates the api versions to latest. |
-| updategithubactionsversions | Reads a GitHub Actions YAML file and updates the action versions to latest. |
+| updategithubactionsversions | Reads a GitHub Actions YAML file and updates the action versions to latest. Set GITHUB_TOKEN or GH_TOKEN to avoid GitHub's anonymous API rate limit. |
 | validateconnectionstring | Validate that specified connection string can connect to SQL Server. |
 | wildcardreference | Changes package references in a C# project file to use wildcard version rather than fixed version number. |
 | snippetize | Reads a block of text from the clipboard and formats it for use in a VSCode snippet. |
@@ -377,7 +377,7 @@ build pipeline step.
 | previewversions | Optional | Boolean | Allow preview versions for resources. |
 | preview | Optional | Boolean | Do not save changes only preview the changes. |
 ## updategithubactionsversions
-**Reads a GitHub Actions YAML file and updates the action versions to latest.**
+**Reads a GitHub Actions YAML file and updates the action versions to latest. Set GITHUB_TOKEN or GH_TOKEN to avoid GitHub's anonymous API rate limit.**
 ### Arguments
 | Argument | Is Optional | Data Type | Description |
 | --- | --- | --- | --- |
